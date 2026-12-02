@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env*
+.vercel/
+__pycache__/
+*.pyc
+.aws/
+.agents/
+.codex/
