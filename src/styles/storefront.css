@@ -114,3 +114,11 @@ header .brand i{color:#edb57f}
 }
 @media(min-width:601px) and (max-width:780px){nav a[href="#collection"]{display:inline}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tea-card,.tea-card:is(:hover,:focus-visible) .tea-visual img{transition:none;transform:none}}
+.chai-spill{position:fixed;z-index:2147483647;width:0;height:0;pointer-events:none}
+.chai-spill img{position:absolute;left:-2px;top:-7px;width:32px;height:32px;max-width:none;transform-origin:2px 7px}
+.chai-spill i{position:absolute;width:4px;height:6px;border-radius:65%;background:radial-gradient(at 30% 25%,#ffc588,#a95121 60%,#633216)}
+@media(hover:hover) and (pointer:fine){
+  html body,html body :is(button,a,label,button *,a *,label *){cursor:url('/visuals/chai-cursor.svg') 2 7,auto}
+  html.chai-tipping body,html.chai-tipping body *{cursor:none}
+  html body input:not([type=checkbox],[type=radio]),html body textarea,html body [contenteditable=true]{cursor:text}
+}
