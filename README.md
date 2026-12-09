@@ -28,3 +28,4 @@ For a commercial launch, connect a fulfillment process, set delivery areas and f
 - [Nestlé Pakistan, Dining Along the Indus](https://www.nestle.pk/sites/g/files/pydnoa361/files/2025-04/Dining%20along%20the%20Indus%2024th%20Dec%202024%20Topical.pdf#page=67) for the milk-first doodh patti variation.
 - [Food Fusion, Chai 5 Ways](https://foodfusion.com/recipe/chai-5-ways/) for spiced milk tea.
 - [District Budgam, Kashmiri Kahwa](https://budgam.nic.in/culinary-delight/kashmiri-kahwa/) for the green tea and saffron base.
+# Chai_Website
