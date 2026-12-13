@@ -5,7 +5,8 @@ import { cadence, spices, sweetness } from '../catalog.js';
 
 const scrypt = promisify(derive);
 const hash = value => createHash('sha256').update(value).digest('hex');
-const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL, max: 4, connectionTimeoutMillis: 5000 });
+const connectionString = process.env.DATABASE_URL ?? process.env.POSTGRES_URL ?? process.env.POSTGRES_PRISMA_URL;
+const pool = new pg.Pool({ connectionString, max: 4, connectionTimeoutMillis: 5000 });
 const fail = (status, message) => Object.assign(new Error(message), {status});
 const json = (body, status = 200, headers = {}) => Response.json(body, {status, headers:{'cache-control':'no-store',...headers}});
 const cookie = (token, age) => `chai_session=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}${process.env.VERCEL ? '; Secure' : ''}`;
@@ -60,7 +61,7 @@ export default {
     try {
       const url = new URL(request.url);
       const action = url.searchParams.get('action');
-      if (!process.env.DATABASE_URL) throw fail(503,'The store database is offline.');
+      if (!connectionString) throw fail(503,'The store database is offline.');
       if (request.method === 'GET' && action === 'catalog') {
         return json((await pool.query('SELECT id,name,price,stock FROM products ORDER BY id')).rows);
       }
